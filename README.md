@@ -58,8 +58,8 @@ The current dataset uses these labelled opening levels:
 | 25% | 30 |
 | 50% | 30 |
 | 75% | 33 |
-| 100% | 2 |
-| **Total** | **125** |
+| 100% | 30 |
+| **Total** | **153** |
 
 The recording device, microphone-to-tap distance, recording duration, room
 conditions, and water-pressure conditions should be documented here before the
@@ -142,33 +142,36 @@ A trained model has been produced and saved as:
 tap_flow_model.joblib
 ```
 
-The training script reports Mean Absolute Error and R-squared when training finishes.
-The exact values from the final controlled experiment have not yet been recorded
-in this README, so they should not be inferred from the example predictions.
+The training script reports error both as a 0-to-1 ratio and as percentage
+points of tap opening. For example, a ratio of `0.0004724409448818899` is
+equivalent to `0.04724409448818899` percentage points.
 
 | Evaluation metric | Final value |
 |---|---:|
-| Mean Absolute Error (MAE) | about 0.047244% tap opening |
-| Root Mean Squared Error (RMSE) | about 0.399% tap opening |
-| R-squared score | about 0.9999 |
+| Mean Absolute Error (MAE) | 0.000472 ratio, approximately 0.0472 percentage points |
+| Root Mean Squared Error (RMSE) | 0.003986 ratio, approximately 0.3986 percentage points |
+| R-squared score | 0.999865952746726 |
 
-MAE should be reported as percentage points of tap opening. For example, an MAE
-of `8.0` means the prediction differs from the labelled opening by eight
-percentage points on average.
+MAE should usually be reported as percentage points of tap opening. For example,
+an MAE of `0.0472` means the prediction differs from the labelled opening by
+about 0.0472 percentage points on average.
 
-Before presenting final results, retrain using a balanced dataset and record:
+Before presenting final results, validate the model on a separate recording
+session and record:
 
 - Predicted versus actual opening plot.
 - Feature-importance plot.
 - Prediction-error distribution.
 - MAE, RMSE, and R-squared from a held-out test set.
 
-The current dataset is not yet balanced because the 100% class contains only two
-recordings. Results produced from it should therefore be treated as preliminary.
+These results are very strong and should be treated as preliminary until they
+are checked on recordings made in a different session, ideally with the same tap
+and also with at least one different microphone position.
 
 ## 5. Limitations
 
-- The dataset is relatively small and currently imbalanced.
+- The dataset is now approximately balanced, but still relatively small for
+  real-world acoustic generalisation.
 - Only one tap/environment may be represented.
 - Background speech, appliance noise, and microphone movement may affect
   predictions.
@@ -274,3 +277,5 @@ outputs/
 
 This is an educational and exploratory engineering project. It is not a
 calibrated flow meter or a production safety-monitoring system.
+
+
