@@ -1,0 +1,33 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Large or generated ML artifacts
+*.joblib
+*.pkl
+*.pickle
+
+# Audio recordings and downloaded sound samples
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.aiff
+*.aif
+
+# Generated figures and analysis outputs
+*_analysis.png
+*_industrial_analysis.png
+Figures.png
+
+# Local datasets and scratch work
+outputs/Data/
+work/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
