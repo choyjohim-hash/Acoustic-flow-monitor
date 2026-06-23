@@ -27,7 +27,28 @@ Figures.png
 outputs/Data/
 work/
 
+# Visual Studio / VS Code
+.vs/
+.vscode/
+.localhistory/
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build output
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
 # OS/editor noise
 .DS_Store
 Thumbs.db
-.vscode/
+*.tmp
+*.log
+~$*
+*~
